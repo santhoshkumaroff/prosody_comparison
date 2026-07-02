@@ -1,5 +1,5 @@
 /**
- * Prosody Intelligence Platform — Internal Knowledge Base
+ * Prosody Intelligence Platform -- Internal Knowledge Base
  * Pure vanilla JavaScript. No dependencies.
  */
 (function () {
@@ -14,7 +14,7 @@
         initActiveNav();
     });
 
-    /* ── Navigation Toggle (Mobile) ─────────────────────────────── */
+    /* -- Navigation Toggle (Mobile) --------------------------------- */
     function initNavigation() {
         var toggle = document.getElementById('navToggle');
         var links = document.getElementById('navLinks');
@@ -40,7 +40,7 @@
         });
     }
 
-    /* ── FAQ Cards (Science Section) ────────────────────────────── */
+    /* -- FAQ Cards (Science Section) -------------------------------- */
     function initFaqCards() {
         document.querySelectorAll('[data-faq]').forEach(function (card) {
             var header = card.querySelector('.faq-header');
@@ -60,7 +60,7 @@
         });
     }
 
-    /* ── Metric Cards (Metrics Section) ─────────────────────────── */
+    /* -- Metric Cards (Metrics Section) ----------------------------- */
     function initMetricCards() {
         document.querySelectorAll('[data-metric]').forEach(function (card) {
             var header = card.querySelector('.metric-header');
@@ -80,7 +80,7 @@
         });
     }
 
-    /* ── Scroll Animations ──────────────────────────────────────── */
+    /* -- Scroll Animations ------------------------------------------ */
     function initScrollAnimations() {
         var selectors = [
             '.section-header', '.arch-card', '.faq-card',
@@ -117,7 +117,7 @@
         });
     }
 
-    /* ── Smooth Scroll ──────────────────────────────────────────── */
+    /* -- Smooth Scroll ---------------------------------------------- */
     function initSmoothScroll() {
         document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
             anchor.addEventListener('click', function (e) {
@@ -133,7 +133,7 @@
         });
     }
 
-    /* ── Active Navigation State ────────────────────────────────── */
+    /* -- Active Navigation State ------------------------------------ */
     function initActiveNav() {
         var sections = document.querySelectorAll('section[id]');
         var links = document.querySelectorAll('.nav-links a');
@@ -157,7 +157,7 @@
         update();
     }
 
-    /* ── Utility: Throttle ──────────────────────────────────────── */
+    /* -- Utility: Throttle ------------------------------------------ */
     function throttle(fn, limit) {
         var inThrottle;
         return function () {

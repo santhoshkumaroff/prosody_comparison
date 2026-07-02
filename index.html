@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prosody Intelligence Platform — Internal Knowledge Base</title>
+    <title>Prosody Intelligence Platform - Internal Knowledge Base</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -42,7 +42,7 @@
                 </h1>
                 <p class="hero-subtitle">Educational Reading Assessment Engine</p>
                 <p class="hero-desc">
-                    We solve a fundamental problem: <strong>how to automatically assess oral reading fluency</strong> for children ages 5-12. Our system evaluates not just <em>what</em> a student reads, but <em>how</em> they read it — pausing, rhythm, stress, pitch, intonation, expression, and paragraph flow.
+                    We solve a fundamental problem: <strong>how to automatically assess oral reading fluency</strong> for children ages 5-12. Our system evaluates not just <em>what</em> a student reads, but <em>how</em> they read it - pausing, rhythm, stress, pitch, intonation, expression, and paragraph flow.
                 </p>
                 <div class="hero-pillars">
                     <div class="pillar">
@@ -135,7 +135,7 @@
                         </tbody>
                     </table>
                 </div>
-                <p class="table-source">Source: config.py — RECORDING2_CHUNK_WEIGHT, RECORDING2_SENTENCE_WEIGHT, RECORDING3_*</p>
+                <p class="table-source">Source: config.py - RECORDING2_CHUNK_WEIGHT, RECORDING2_SENTENCE_WEIGHT, RECORDING3_*</p>
             </div>
         </div>
     </section>
@@ -182,7 +182,7 @@
 
                         <p>This is why our comparison function uses 0-100 scores, not Hz:</p>
                         <pre class="code-block">similarity = max(0, 100 - abs(student_score - reference_score))</pre>
-                        <p class="code-source">Source: comparison.py — _similarity()</p>
+                        <p class="code-source">Source: comparison.py - _similarity()</p>
                     </div>
                 </div>
             </div>
@@ -309,9 +309,9 @@ FRAME_STEP_MS = 10   # ms</pre>
                         </div>
 
                         <p>This is implemented in intonation.py: terminal contour detection uses a 300ms window, linear regression for slope, and classifies into rising/falling/flat/uncertain.</p>
-                        <pre class="code-block">_TERMINAL_SLOPE_THRESHOLD = 5.0   # Hz/sec — flat
-_RISING_SLOPE_THRESHOLD = 10.0     # Hz/sec — rising
-_FALLING_SLOPE_THRESHOLD = -10.0   # Hz/sec — falling</pre>
+                        <pre class="code-block">_TERMINAL_SLOPE_THRESHOLD = 5.0   # Hz/sec - flat
+_RISING_SLOPE_THRESHOLD = 10.0     # Hz/sec - rising
+_FALLING_SLOPE_THRESHOLD = -10.0   # Hz/sec - falling</pre>
                         <p class="code-source">Source: intonation.py</p>
                     </div>
                 </div>
@@ -364,7 +364,7 @@ _FALLING_SLOPE_THRESHOLD = -10.0   # Hz/sec — falling</pre>
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="table-source">Source: config.py — SENTENCE_INTERNAL_*, SENTENCE_BOUNDARY_*, INTER_WORD_*, CHUNK_BOUNDARY_*</p>
+                            <p class="table-source">Source: config.py - SENTENCE_INTERNAL_*, SENTENCE_BOUNDARY_*, INTER_WORD_*, CHUNK_BOUNDARY_*</p>
                         </div>
                         <div class="metric-section">
                             <h4>Worked Example</h4>
@@ -379,16 +379,16 @@ _FALLING_SLOPE_THRESHOLD = -10.0   # Hz/sec — falling</pre>
                         <div class="metric-section">
                             <h4>Score Interpretation</h4>
                             <div class="score-legend">
-                                <span class="sl high">80-100: Excellent — natural, comprehension-indicating pauses</span>
-                                <span class="sl medium">60-79: Good — appropriate pausing with minor issues</span>
-                                <span class="sl low">0-39: Poor — pausing patterns suggest reading difficulty</span>
+                                <span class="sl high">80-100: Excellent - natural, comprehension-indicating pauses</span>
+                                <span class="sl medium">60-79: Good - appropriate pausing with minor issues</span>
+                                <span class="sl low">0-39: Poor - pausing patterns suggest reading difficulty</span>
                             </div>
                         </div>
                         <div class="metric-section">
                             <h4>Limitations</h4>
                             <ul>
                                 <li>Single-word chunks return null (confidence = 0)</li>
-                                <li>Chunks with no pauses return 100 (confidence = 1.0) — this is correct when pause_count = 0 and word_count &gt; 1</li>
+                                <li>Chunks with no pauses return 100 (confidence = 1.0) - this is correct when pause_count = 0 and word_count &gt; 1</li>
                                 <li>Thresholds are calibrated for ages 5-12, US English</li>
                             </ul>
                         </div>
@@ -433,7 +433,7 @@ rhythm_score = stability(cv)  # piecewise mapping</pre>
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="table-source">Source: rhythm_stress.py — _score_rhythm_stability()</p>
+                            <p class="table-source">Source: rhythm_stress.py - _score_rhythm_stability()</p>
                         </div>
                         <div class="metric-section">
                             <h4>Worked Example</h4>
@@ -497,7 +497,7 @@ rhythm_score = stability(cv)  # piecewise mapping</pre>
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="table-source">Source: rhythm_stress.py — compute_stress_metrics(), _compute_f0_prominence(), _compute_energy_prominence()</p>
+                            <p class="table-source">Source: rhythm_stress.py - compute_stress_metrics(), _compute_f0_prominence(), _compute_energy_prominence()</p>
                         </div>
                         <div class="metric-section">
                             <h4>Limitations</h4>
@@ -526,7 +526,7 @@ rhythm_score = stability(cv)  # piecewise mapping</pre>
                         </div>
                         <div class="metric-section">
                             <h4>Status</h4>
-                            <div class="status-badge warning">Diagnostic Only — Not in Scoring Weights</div>
+                            <div class="status-badge warning">Diagnostic Only - Not in Scoring Weights</div>
                             <p>Fluency is computed in pause_fluency.py and returned in the response, but is NOT part of CHUNK_WEIGHTS, EXPRESSION_WEIGHTS, or PARAGRAPH_PROSODY_WEIGHTS.</p>
                         </div>
                         <div class="metric-section">
@@ -576,7 +576,7 @@ fluency_score = (rate_score + pause_score) / 2.0</pre>
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="table-source">Source: f0_extraction.py — score_pitch_expressiveness()</p>
+                            <p class="table-source">Source: f0_extraction.py - score_pitch_expressiveness()</p>
                         </div>
                         <div class="metric-section">
                             <h4>Worked Example</h4>
@@ -632,7 +632,7 @@ fluency_score = (rate_score + pause_score) / 2.0</pre>
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="table-source">Source: intonation.py — _detect_terminal_contour()</p>
+                            <p class="table-source">Source: intonation.py - _detect_terminal_contour()</p>
                         </div>
                         <div class="metric-section">
                             <h4>Contour Classification</h4>
@@ -647,14 +647,14 @@ fluency_score = (rate_score + pause_score) / 2.0</pre>
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="table-source">Source: level_scoring.py — _CONTOUR_SCORE = {correct: 100.0, acceptable: 60.0, incorrect: 20.0}</p>
+                            <p class="table-source">Source: level_scoring.py - _CONTOUR_SCORE = {correct: 100.0, acceptable: 60.0, incorrect: 20.0}</p>
                         </div>
                         <div class="metric-section">
                             <h4>Limitations</h4>
                             <ul>
                                 <li>Requires ENABLE_F0_INTONATION=true (default: false)</li>
                                 <li>Terminal slope thresholds are absolute Hz/sec, not speaker-normalized</li>
-                                <li>contour_match (reference vs student contour comparison) is permanently None — not implemented</li>
+                                <li>contour_match (reference vs student contour comparison) is permanently None - not implemented</li>
                             </ul>
                         </div>
                     </div>
@@ -690,7 +690,7 @@ fluency_score = (rate_score + pause_score) / 2.0</pre>
                         <div class="metric-section">
                             <h4>Confidence Gating</h4>
                             <p>Components with confidence &lt; 0.3 are excluded. Remaining weights are renormalized. If no component meets the threshold, expression = 0.0.</p>
-                            <p class="table-source">Source: expression.py — compute_expression_metrics()</p>
+                            <p class="table-source">Source: expression.py - compute_expression_metrics()</p>
                         </div>
                     </div>
                 </div>
@@ -724,7 +724,7 @@ fluency_score = (rate_score + pause_score) / 2.0</pre>
                                     </tbody>
                                 </table>
                             </div>
-                            <p class="table-source">Source: level_scoring.py — _paragraph_flow(), _story_flow(), _consistency()</p>
+                            <p class="table-source">Source: level_scoring.py - _paragraph_flow(), _story_flow(), _consistency()</p>
                         </div>
                         <div class="metric-section">
                             <h4>Consistency Scoring</h4>
@@ -833,11 +833,11 @@ score = max(0, 100 - cv &times; 200)
                         <div class="tool-features">
                             <div class="feature-item">
                                 <span class="feature-name">eGeMAPS</span>
-                                <span class="feature-desc">88 features — extended Geneva Minimalistic Acoustic Parameter Set. Designed for affective computing research.</span>
+                                <span class="feature-desc">88 features - extended Geneva Minimalistic Acoustic Parameter Set. Designed for affective computing research.</span>
                             </div>
                             <div class="feature-item">
                                 <span class="feature-name">ComParE</span>
-                                <span class="feature-desc">6,373 features — Computational Paralinguistics Challenge feature set. Comprehensive but overwhelming.</span>
+                                <span class="feature-desc">6,373 features - Computational Paralinguistics Challenge feature set. Comprehensive but overwhelming.</span>
                             </div>
                             <div class="feature-item">
                                 <span class="feature-name">Emotion Recognition</span>
@@ -937,11 +937,11 @@ score = max(0, 100 - cv &times; 200)
                         <tr><td><strong>Rhythm</strong></td><td>CV-based stability (piecewise)</td><td>VarcoV, Pairwise Variability Index</td><td>Rhythm features in ComParE</td><td>Tempo, beat tracking (music)</td></tr>
                         <tr><td><strong>Expression</strong></td><td>35% intonation + 30% stress + 20% pause + 15% rhythm</td><td>No direct equivalent</td><td>Emotion classification</td><td>Not supported</td></tr>
         <tr><td><strong>Educational Interpretation</strong></td><td>0-100 scores, Recording 1/2/3, teacher explanations</td><td>Raw acoustic measurements</td><td>Emotion labels</td><td>Music features</td></tr>
-                        <tr><td><strong>Teacher Friendliness</strong></td><td>High — clear scores, clear meanings</td><td>Low — requires phonetics expertise</td><td>Low — requires ML expertise</td><td>Low — music-centric</td></tr>
+                        <tr><td><strong>Teacher Friendliness</strong></td><td>High - clear scores, clear meanings</td><td>Low - requires phonetics expertise</td><td>Low - requires ML expertise</td><td>Low - music-centric</td></tr>
                         <tr><td><strong>Scientific Validation</strong></td><td>Pending classroom calibration</td><td>30+ years, 10,000+ papers</td><td>10+ years, hundreds of papers</td><td>10+ years, music research</td></tr>
                         <tr><td><strong>Real-Time Performance</strong></td><td>&lt;2ms latency, &lt;12KB memory</td><td>Desktop application, not real-time</td><td>Can be real-time</td><td>Batch processing</td></tr>
                         <tr><td><strong>Maintainability</strong></td><td>Python, 7 modules, ~1200 lines</td><td>C++ core, huge codebase</td><td>C++ core, complex build</td><td>Python, well-maintained</td></tr>
-                        <tr><td><strong>Explainability</strong></td><td>High — every formula documented</td><td>High — well-documented algorithms</td><td>Medium — feature definitions complex</td><td>Medium — API-focused</td></tr>
+                        <tr><td><strong>Explainability</strong></td><td>High - every formula documented</td><td>High - well-documented algorithms</td><td>Medium - feature definitions complex</td><td>Medium - API-focused</td></tr>
                         <tr><td><strong>Production Deployment</strong></td><td>Docker, Cloud Run, feature flags</td><td>Desktop only</td><td>Requires C++ compilation</td><td>Python package</td></tr>
                     </tbody>
                 </table>
@@ -954,46 +954,46 @@ score = max(0, 100 - cv &times; 200)
         <div class="container">
             <div class="section-header">
                 <h2>Honest Assessment</h2>
-                <p>Where each system excels — no marketing, only facts</p>
+                <p>Where each system excels - no marketing, only facts</p>
             </div>
 
             <div class="assessment-grid">
                 <div class="assessment-card ours">
                     <h3>Where Our System Is Better</h3>
                     <ul>
-                        <li><strong>Recording 1/2/3 progression</strong> — matches curriculum structure, no other system has this</li>
-                        <li><strong>Teacher explanations</strong> — every score maps to a classroom-observable behavior</li>
-                        <li><strong>Confidence models</strong> — null when unreliable, never fake precision</li>
-                        <li><strong>Educational scoring</strong> — 0-100 scores with clear high/medium/low interpretation</li>
-                        <li><strong>Feature flags</strong> — ENABLE_PROSODY=false for instant rollback</li>
-                        <li><strong>Production readiness</strong> — Docker, Cloud Run, &lt;2ms latency</li>
-                        <li><strong>Graceful degradation</strong> — if F0 fails, other metrics still work</li>
-                        <li><strong>Explainability</strong> — every formula has a clear educational meaning</li>
+                        <li><strong>Recording 1/2/3 progression</strong> - matches curriculum structure, no other system has this</li>
+                        <li><strong>Teacher explanations</strong> - every score maps to a classroom-observable behavior</li>
+                        <li><strong>Confidence models</strong> - null when unreliable, never fake precision</li>
+                        <li><strong>Educational scoring</strong> - 0-100 scores with clear high/medium/low interpretation</li>
+                        <li><strong>Feature flags</strong> - ENABLE_PROSODY=false for instant rollback</li>
+                        <li><strong>Production readiness</strong> - Docker, Cloud Run, &lt;2ms latency</li>
+                        <li><strong>Graceful degradation</strong> - if F0 fails, other metrics still work</li>
+                        <li><strong>Explainability</strong> - every formula has a clear educational meaning</li>
                     </ul>
                 </div>
 
                 <div class="assessment-card praat">
                     <h3>Where Praat Is Better</h3>
                     <ul>
-                        <li><strong>F0 extraction</strong> — 30+ years of refinement, multiple algorithms</li>
-                        <li><strong>Intensity analysis</strong> — dB contours, intensity range, detailed measurements</li>
-                        <li><strong>Academic trust</strong> — 10,000+ peer-reviewed papers</li>
-                        <li><strong>Voice quality metrics</strong> — jitter, shimmer, HNR</li>
-                        <li><strong>Noisy audio handling</strong> — robust algorithms for real-world recordings</li>
-                        <li><strong>Research validation</strong> — validated against human perception in hundreds of studies</li>
-                        <li><strong>Formant analysis</strong> — F1-F5 tracking, vowel space</li>
-                        <li><strong>Spectrogram visualization</strong> — wideband, narrowband, mel-frequency</li>
+                        <li><strong>F0 extraction</strong> - 30+ years of refinement, multiple algorithms</li>
+                        <li><strong>Intensity analysis</strong> - dB contours, intensity range, detailed measurements</li>
+                        <li><strong>Academic trust</strong> - 10,000+ peer-reviewed papers</li>
+                        <li><strong>Voice quality metrics</strong> - jitter, shimmer, HNR</li>
+                        <li><strong>Noisy audio handling</strong> - robust algorithms for real-world recordings</li>
+                        <li><strong>Research validation</strong> - validated against human perception in hundreds of studies</li>
+                        <li><strong>Formant analysis</strong> - F1-F5 tracking, vowel space</li>
+                        <li><strong>Spectrogram visualization</strong> - wideband, narrowband, mel-frequency</li>
                     </ul>
                 </div>
 
                 <div class="assessment-card opensmile">
                     <h3>Where OpenSMILE Is Better</h3>
                     <ul>
-                        <li><strong>Emotion recognition</strong> — battle-tested for affective computing</li>
-                        <li><strong>Feature extraction</strong> — 6,373 features in one pass</li>
-                        <li><strong>Affective computing</strong> — designed for emotion, not education</li>
-                        <li><strong>Paralinguistics</strong> — laughter, breathing, hesitation detection</li>
-                        <li><strong>Cross-database validation</strong> — tested on multiple emotion databases</li>
+                        <li><strong>Emotion recognition</strong> - battle-tested for affective computing</li>
+                        <li><strong>Feature extraction</strong> - 6,373 features in one pass</li>
+                        <li><strong>Affective computing</strong> - designed for emotion, not education</li>
+                        <li><strong>Paralinguistics</strong> - laughter, breathing, hesitation detection</li>
+                        <li><strong>Cross-database validation</strong> - tested on multiple emotion databases</li>
                     </ul>
                 </div>
             </div>
@@ -1131,7 +1131,7 @@ score = max(0, 100 - cv &times; 200)
                 <h3>Summary</h3>
                 <p>We built an educational reading assessment engine. Praat built a scientific instrument. OpenSMILE built an emotion classifier. Librosa built a music analysis toolkit.</p>
                 <p>Each is excellent at what it was designed for. The best v2 architecture combines Praat's acoustic precision with our educational framework.</p>
-                <p class="verdict-status">Status: Production Candidate — Engineering Validated, Classroom Calibration Pending</p>
+                <p class="verdict-status">Status: Production Candidate - Engineering Validated, Classroom Calibration Pending</p>
             </div>
         </div>
     </section>
@@ -1140,7 +1140,7 @@ score = max(0, 100 - cv &times; 200)
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <p>Prosody Intelligence Platform — Internal Knowledge Base</p>
+                <p>Prosody Intelligence Platform - Internal Knowledge Base</p>
                 <p>All formulas verified against source code. Last verified: July 2026.</p>
             </div>
         </div>
